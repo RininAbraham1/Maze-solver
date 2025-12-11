@@ -60,4 +60,15 @@ December 12, 2025 - 9:10 pm
 
 Working on validation. function predicate working - the number of times a symbol appears in the list. It is similar to a generic pattern of counting that I can reuse. It works with simplemap - true with sound mazes. And still have to add allvalid to ensure that every cell is f, w, s or e. The compositional style is effective: the combination of countcells checks and cell validation.
 
+December 12 , 2025 - 9:10 pm
+
+Session 1 complete. Validation working. simple\_map returns true, bad\_map returns false. The compositional design worked: count\_cells checks symbol counts, all\_valid checks each cell with valid\_cell, flatten\_maze handles 2D structure. Each predicate does one thing. The count\_cells pattern is reusabe.
+
+Taking a short break and then continuing onto session 2.
+
+Decemeber 12, 2025 - 9:50 pm
+
+Session 2 complete . Fixed find\_start variable issues. Now finds start positions correctly: simple\_map at (0,0), basic\_map at (0,1). Movement predicates, cell access, and position checking all working. 
+
+
 
