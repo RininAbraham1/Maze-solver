@@ -1,4 +1,4 @@
-December 12, 2025 - 8:23 PM
+December 12, 2025 - 8:23 pm
 
 
 Starting Project 2 tonight. It's a maze solver in Prolog. Have to write a predicate find exit which is a predicate which takes a maze and returns moves to break out.
@@ -29,6 +29,32 @@ Now checking test.pl. This has a random maze generator called gen\_map. It looks
 
 
 This will be really useful once I have a basic solver working, I can test it on random mazes to make sure it handles different cases.
+
+December 12, 2025 - 8:41 pm
+
+
+
+It is time to start considering how to approach this. In Prolog I would use map and filter but in functional this is not the case. I will have to ponder composition - construct larger predicates out of smaller ones.
+
+
+
+As well as, validation must be a combination of checking: number of starts, number of exits, every cell is valid. Both those might be independent predicates that I use together.
+
+
+
+Also, there is the concept of functional core vs imperative shell. The essence would be raw facts regarding the maze what cell where, what is good. The shell would be the searching component that attempts the alternative paths.
+
+
+
+I ought to construct small re-usable predicates. Something such as cellat/4 to find out a cell value, validmove/3 to see whether you can move somewhere. then construct the solving logic on top o.
+
+Decemeber 12, 2025 - 8:49 pm
+
+Saw the basic\_map visualization. It's a 3x3 grid: walls on the sides, start in top middle, exit bottom left. Path should be down, left, down. Good to have this visual for testing.
+
+
+
+Starting to code now. First task: write validation predicates. Need to check if maze has exactly one 's', at least one 'e', and all cells are valid symbols (f, w, s, or e).
 
 
 
