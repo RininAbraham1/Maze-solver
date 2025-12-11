@@ -56,7 +56,7 @@ Saw the basic\_map visualization. It's a 3x3 grid: walls on the sides, start in 
 
 Starting to code now. First task: write validation predicates. Need to check if maze has exactly one 's', at least one 'e', and all cells are valid symbols (f, w, s, or e).
 
-December 12, 2025 - 9:10 pm 
+December 12, 2025 - 8:50 pm 
 
 Working on validation. function predicate working - the number of times a symbol appears in the list. It is similar to a generic pattern of counting that I can reuse. It works with simplemap - true with sound mazes. And still have to add allvalid to ensure that every cell is f, w, s or e. The compositional style is effective: the combination of countcells checks and cell validation.
 
@@ -69,6 +69,17 @@ Taking a short break and then continuing onto session 2.
 Decemeber 12, 2025 - 9:50 pm
 
 Session 2 complete . Fixed find\_start variable issues. Now finds start positions correctly: simple\_map at (0,0), basic\_map at (0,1). Movement predicates, cell access, and position checking all working. 
+
+
+December 12, 2025 - 9:55 pm 
+
+Starting final session. Need to implement solve\_maze with backtracking. Will use depth-first search: try each direction, check valid move, track visited positions to avoid loops, build action list recursively. Base case: when cell is 'e', return empty action list. Using the building blocks from session 2: move predicates, valid\_position, cell\_at.
+
+Decemeber 12, 2025 - 10:20 pm
+
+Session 3 complete. Implemented solve\_maze with backtracking. Uses depth first search: tries directions, checks valid moves with valid\_position, tracks visited positions to avoid loops. Base case when cell is 'e'. Tested successfully: simple\_map returns , basic\_map returns matching sample output.
+
+
 
 
 

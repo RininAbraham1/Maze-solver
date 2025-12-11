@@ -68,5 +68,19 @@ valid_position(Maze, Row, Col) :-
     cell_at(Maze, Row, Col, Value),
     Value \= w.
 
-solve_maze(_Maze, _Row, _Col, _Visited, _Actions) :-
-    false.
+solve_maze(Maze, Row, Col, Visited, Actions) :-
+    cell_at(Maze, Row, Col, Cell),
+    (Cell = e -> 
+        Actions = []
+    ;
+        member(Direction, [left, right, up, down]),
+        (Direction = left -> move_left(Row, Col, NewRow, NewCol)
+        ; Direction = right -> move_right(Row, Col, NewRow, NewCol)
+        ; Direction = up -> move_up(Row, Col, NewRow, NewCol)
+        ; Direction = down -> move_down(Row, Col, NewRow, NewCol)
+        ),
+        valid_position(Maze, NewRow, NewCol),
+        \+ member(pos(NewRow, NewCol), Visited),
+        solve_maze(Maze, NewRow, NewCol, [pos(Row, Col)|Visited], RestActions),
+        Actions = [Direction|RestActions]
+    ).
