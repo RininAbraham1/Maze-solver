@@ -18,5 +18,17 @@ count_cells([Y|T], X, N) :-
     Y \= X,
     count_cells(T, X, N).
 
-% nextt: add all_valid and valid_cell predicates
-% next: add flatten_maze predicate
+all_valid([]).
+all_valid([Cell|Rest]) :-
+    valid_cell(Cell),
+    all_valid(Rest).
+
+valid_cell(f).
+valid_cell(w).
+valid_cell(s).
+valid_cell(e).
+
+flatten_maze([], []).
+flatten_maze([Row|Rows], Flat) :-
+    flatten_maze(Rows, Rest),
+    append(Row, Rest, Flat).
